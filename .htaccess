@@ -1,0 +1,11 @@
+Options -Indexes
+RewriteEngine On
+
+RewriteRule ^(?:app|database|bin)(?:/|$) - [F,L,NC]
+RewriteRule ^(?:\.env|README\.md)$ - [F,L,NC]
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^ public/index.php [QSA,L]
